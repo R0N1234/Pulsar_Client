@@ -143,4 +143,56 @@ function sincronizarLigados(cfg189, cfg262) {
   return n;
 }
 
-module.exports = { MC, LOADER, PERFIL_ID, PERFIL_MODELO, garantirPerfil, acharJarPulsar, instalarPulsar, instalarFabricApi, sincronizarLigados };
+/**
+ * Texturas da 1.8 na 26.2: cada pacote da 1.8 (pack_format 1) em .minecraft/resourcepacks ganha uma cópia convertida
+ * "<nome> [26.2].zip" ao lado (lib/conversor.js); o original não muda. Só converte de novo quando o original mudou.
+ * Na primeira vez que a 26.2 abre (options.txt sem pacotes escolhidos), liga as cópias dos pacotes que estavam
+ * ligados na 1.8.9, na mesma ordem.
+ */
+function prepararTexturas(root, gameDir, onLog = () => {}) {
+  const { converter, formatoDoPacote } = require("./conversor");
+  const pasta = path.join(root, "resourcepacks");
+  const convertidos = new Map();
+  if (fs.existsSync(pasta)) {
+    for (const f of fs.readdirSync(pasta)) {
+      if (!/\.zip$/i.test(f) || / \[26\.2\]\.zip$/i.test(f)) continue;
+      const origem = path.join(pasta, f);
+      const nome = f.replace(/\.zip$/i, "") + " [26.2].zip";
+      const destino = path.join(pasta, nome);
+      try {
+        if (fs.existsSync(destino) && fs.statSync(destino).mtimeMs >= fs.statSync(origem).mtimeMs) {
+          convertidos.set(f, nome);
+          continue;
+        }
+        if (formatoDoPacote(origem) !== 1) continue;
+        const r = converter(origem, destino);
+        convertidos.set(f, nome);
+        const fora = Object.entries(r.foraDoFormato).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(", ");
+        onLog(`[Pulsar] Texturas: ${f} convertido para a 26.2 (${r.copiados + r.renomeados} texturas, ${r.recortados} recortes da HUD; ficaram de fora ${r.ignorados.length} sem lugar ou com desenho diferente na 26.2${fora ? ", " + fora : ""})`);
+      } catch (e) {
+        onLog(`[Pulsar] Texturas: não consegui converter ${f}: ${e.message}`);
+      }
+    }
+  }
+  const opcoes = path.join(gameDir, "options.txt");
+  let linhas = [];
+  try {
+    linhas = fs.readFileSync(opcoes, "utf8").split(/\r?\n/);
+  } catch {}
+  if (linhas.some((l) => l.startsWith("resourcePacks:"))) return convertidos.size;
+  let ativos189 = [];
+  try {
+    const l = fs.readFileSync(path.join(root, "pulsar", "instancia-1.8.9", "options.txt"), "utf8").split(/\r?\n/).find((x) => x.startsWith("resourcePacks:"));
+    ativos189 = l ? JSON.parse(l.slice("resourcePacks:".length)) : [];
+  } catch {}
+  const lista = ["vanilla", ...ativos189.filter((a) => convertidos.has(a)).map((a) => "file/" + convertidos.get(a))];
+  if (lista.length > 1) {
+    linhas = linhas.filter((l) => l !== "");
+    linhas.push("resourcePacks:" + JSON.stringify(lista));
+    fs.writeFileSync(opcoes, linhas.join("\n") + "\n");
+    onLog(`[Pulsar] Texturas: ligados na 26.2 os mesmos pacotes da 1.8.9 (${lista.length - 1})`);
+  }
+  return convertidos.size;
+}
+
+module.exports = { prepararTexturas, MC, LOADER, PERFIL_ID, PERFIL_MODELO, garantirPerfil, acharJarPulsar, instalarPulsar, instalarFabricApi, sincronizarLigados };

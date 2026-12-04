@@ -221,6 +221,8 @@ async function launchFabric({ versao, config, authorization, modSourceDir, runti
   if (api) onLog(`[Pulsar] Fabric API: ${api}`);
   const n = fabric.sincronizarLigados(path.join(instanceDir(root), "pulsar", "config.json"), path.join(gameDir, "pulsar", "config.json"));
   if (n) onLog(`[Pulsar] Mods ligados e desligados copiados do launcher (${n})`);
+  onStatus({ step: "mod", text: "Convertendo as texturas da 1.8 para a 26.2" });
+  fabric.prepararTexturas(root, gameDir, onLog);
 
   const options = {
     authorization,

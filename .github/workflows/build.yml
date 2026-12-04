@@ -265,6 +265,7 @@ jobs:
         timeout-minutes: 35
         run: |
           npm install --ignore-scripts --no-audit --no-fund
+          node test/conversor.js
           status=0
           xvfb-run -a -s "-screen 0 1280x720x24" node test/versao-26.js "$RUNNER_TEMP/v26" "$GITHUB_WORKSPACE/mod-26/build/libs" || status=$?
           mkdir -p /tmp/ci-26

@@ -14,10 +14,11 @@
     "test:e2e": "node test/e2e.js"
   },
   "dependencies": {
+    "adm-zip": "0.5.16",
+    "electron-updater": "6.8.9",
     "minecraft-launcher-core": "3.18.2",
     "msmc": "5.0.5",
-    "adm-zip": "0.5.16",
-    "electron-updater": "6.8.9"
+    "pngjs": "^7.0.0"
   },
   "devDependencies": {
     "electron": "40.10.6",
