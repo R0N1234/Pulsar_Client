@@ -7,7 +7,8 @@ const { spawn } = require("child_process");
 const AdmZip = require("adm-zip");
 const { Client } = require("minecraft-launcher-core");
 const { ensureJava } = require("./java");
-const { prepareInstance } = require("./instance");
+const { prepareInstance, instanceDir } = require("./instance");
+const fabric = require("./fabric");
 const mcversoes = require("./mcversoes");
 const { baixarArquivo, baixarBuffer, baixarJson } = require("./baixar");
 
@@ -201,8 +202,43 @@ async function launchVanilla({ versao, config, authorization, runtimeDir, onStat
   return runClient(options, { onStatus, onLog, onClose });
 }
 
+// Minecraft 26.2 com o Fabric e os mods do Pulsar para ela (lib/fabric.js).
+async function launchFabric({ versao, config, authorization, modSourceDir, runtimeDir, onStatus, onLog, onClose, extraJvmArgs }) {
+  const root = config.gameDir;
+  const gameDir = prepareInstance(root, versao.id);
+  const modsDir = path.join(gameDir, "mods");
+  onLog(`[Pulsar] Minecraft ${versao.id} com Fabric ${fabric.LOADER} e os mods do Pulsar, Java ${versao.java}, pasta ${gameDir}`);
+  const java = await ensureJava({ javaPath: config.javaPath, runtimeDir, onStatus, onLog, major: versao.java });
+
+  onStatus({ step: "fabric", text: `Preparando o Fabric ${fabric.LOADER}` });
+  const perfil = await fabric.garantirPerfil(root, onLog);
+  onStatus({ step: "mod", text: "Instalando o Pulsar 26.2" });
+  // Empacotado: o jar vem em resources/mods junto com o da 1.8.9; no código-fonte, em mod-26/build/libs.
+  const jar = fabric.instalarPulsar(modsDir, [modSourceDir, path.join(__dirname, "..", "..", "mod-26", "build", "libs")]);
+  onLog(`[Pulsar] Mod do Pulsar: ${jar}`);
+  onStatus({ step: "mod", text: "Instalando a Fabric API" });
+  const api = await fabric.instalarFabricApi(root, modsDir, onLog);
+  if (api) onLog(`[Pulsar] Fabric API: ${api}`);
+  const n = fabric.sincronizarLigados(path.join(instanceDir(root), "pulsar", "config.json"), path.join(gameDir, "pulsar", "config.json"));
+  if (n) onLog(`[Pulsar] Mods ligados e desligados copiados do launcher (${n})`);
+  onStatus({ step: "mod", text: "Convertendo as texturas da 1.8 para a 26.2" });
+  fabric.prepararTexturas(root, gameDir, onLog);
+
+  const options = {
+    authorization,
+    root,
+    version: { number: versao.id, type: "release", custom: perfil },
+    memory: { max: `${config.memoryMaxGb}G`, min: "1G" },
+    javaPath: java,
+    customArgs: [...JVM_FLAGS, ...extraJvmArgs],
+    overrides: { gameDirectory: gameDir },
+  };
+  return runClient(options, { onStatus, onLog, onClose });
+}
+
 async function launch({ config, authorization, modSourceDir, runtimeDir, onStatus, onLog, onClose, extraJvmArgs = [] }) {
   const versao = mcversoes.achar(config.version);
+  if (versao.tipo === "pulsar-fabric") return launchFabric({ versao, config, authorization, modSourceDir, runtimeDir, onStatus, onLog, onClose, extraJvmArgs });
   if (versao.tipo !== "pulsar") return launchVanilla({ versao, config, authorization, runtimeDir, onStatus, onLog, onClose, extraJvmArgs });
   const root = config.gameDir;
   const loader = LOADERS[config.loader] ? config.loader : "forge";

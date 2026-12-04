@@ -488,7 +488,8 @@ app.whenReady().then(() => {
       game = await launch({
         config: cfg,
         authorization: accounts.mclc(),
-        modSourceDir: versao.pasta || modSourceDir(),
+        // A "versão anterior" do Pulsar é só da 1.8.9; a 26.2 sempre usa o jar que veio com o launcher.
+        modSourceDir: mcv.tipo === "pulsar-fabric" ? modSourceDir() : versao.pasta || modSourceDir(),
         runtimeDir: path.join(app.getPath("userData"), "runtime"),
         extraJvmArgs: [`-Dpulsar.ponte=${bridge.port}`, `-Dpulsar.chave=${bridge.key}`],
         onStatus: (s) => {

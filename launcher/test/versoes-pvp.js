@@ -11,7 +11,7 @@ const { VERSOES } = require("../lib/mcversoes");
 
 const work = path.resolve(process.argv[2] || "versoes-work");
 const pedidas = process.argv.slice(3);
-const lista = VERSOES.filter((v) => v.tipo !== "pulsar" && (!pedidas.length || pedidas.includes(v.id)));
+const lista = VERSOES.filter((v) => v.tipo === "vanilla" && (!pedidas.length || pedidas.includes(v.id)));
 const PRONTO = /Sound engine started|Created: \d+x\d+(x\d+)? (minecraft:)?textures[/-]/;
 const TEMPO = 12 * 60 * 1000;
 fs.mkdirSync(work, { recursive: true });

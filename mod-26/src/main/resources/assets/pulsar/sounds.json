@@ -1,0 +1,128 @@
+{
+  "sequencias.first_blood": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/first_blood",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.double_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/double_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.triple_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/triple_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.multi_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/multi_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.mega_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/mega_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.ultra_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/ultra_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.monster_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/monster_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.killing_spree": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/killing_spree",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.rampage": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/rampage",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.dominating": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/dominating",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.unstoppable": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/unstoppable",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.godlike": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/godlike",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.ludicrous_kill": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/ludicrous_kill",
+        "stream": true
+      }
+    ]
+  },
+  "sequencias.holy_shit": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "pulsar:sequencias/holy_shit",
+        "stream": true
+      }
+    ]
+  }
+}
