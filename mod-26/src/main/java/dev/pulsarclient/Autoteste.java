@@ -7,6 +7,7 @@ import dev.pulsarclient.mods.FocarJogador;
 import dev.pulsarclient.mods.KitPvp;
 import dev.pulsarclient.mods.PulsarMod;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
@@ -24,6 +25,7 @@ final class Autoteste {
     private static int etapa;
     private static int espera;
     private static int ticksNoMundo;
+    private static int ticksNoInicio;
     private static String falha;
 
     private Autoteste() {}
@@ -49,7 +51,20 @@ final class Autoteste {
         try {
             switch (etapa) {
                 case 0 -> {
-                    if (!(mc.gui.screen() instanceof TitleScreen)) return;
+                    var tela = mc.gui.screen();
+                    if (tela instanceof AccessibilityOnboardingScreen a) {
+                        // Primeira abertura da 26.2: a tela de acessibilidade vem antes do menu. onClose() é o botão
+                        // "Continuar" (some com fade e abre o menu).
+                        log("fechando a tela de acessibilidade da primeira abertura");
+                        a.onClose();
+                        espera = 40;
+                        return;
+                    }
+                    if (!(tela instanceof TitleScreen)) {
+                        if (++ticksNoInicio % 200 == 0)
+                            log("esperando o menu, tela atual: " + (tela == null ? "nenhuma" : tela.getClass().getName()));
+                        return;
+                    }
                     log("menu do jogo aberto");
                     espera = 40;
                     etapa = 1;
