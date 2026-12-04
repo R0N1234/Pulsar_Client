@@ -85,7 +85,11 @@ final class Autoteste {
                     etapa = 4;
                 }
                 case 4 -> {
-                    abrir(mc, new GuiKitPvp(null, p.mod(KitPvp.class)), "tela kit pvp");
+                    // No menu os itens ainda não têm componentes: o editor do Kit PvP só abre dentro do mundo (etapa 10).
+                    if (KitPvp.itensProntos()) {
+                        falhou("os itens já têm componentes no menu; o editor do Kit PvP deveria abrir aqui", null);
+                        return;
+                    }
                     etapa = 5;
                 }
                 case 5 -> {
@@ -126,6 +130,10 @@ final class Autoteste {
                     etapa = 10;
                 }
                 case 10 -> {
+                    abrir(mc, new GuiKitPvp(null, p.mod(KitPvp.class)), "tela kit pvp");
+                    etapa = 11;
+                }
+                case 11 -> {
                     mc.gui.setScreen(null);
                     StringBuilder q = new StringBuilder();
                     for (PulsarMod m : p.mods()) if (p.quebrado(m)) q.append(m.id()).append(' ');

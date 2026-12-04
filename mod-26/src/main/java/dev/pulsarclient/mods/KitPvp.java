@@ -7,10 +7,12 @@ import dev.pulsarclient.settings.BoolSetting;
 import dev.pulsarclient.settings.ModeSetting;
 import dev.pulsarclient.settings.TextSetting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -52,7 +54,19 @@ public class KitPvp extends PulsarMod {
     }
 
     private void abrirEditor() {
+        if (!itensProntos()) {
+            // Na 26.2 os componentes dos itens só existem depois de entrar num mundo ou servidor: criar um ItemStack
+            // no menu dá "Components not bound yet".
+            SystemToast.addOrUpdate(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                    Component.literal("Kit PvP"), Component.literal("Entre num mundo ou servidor para montar o kit."));
+            return;
+        }
         mc.gui.setScreen(new GuiKitPvp(mc.gui.screen(), this));
+    }
+
+    /** Os itens do jogo já têm componentes (só depois de entrar num mundo ou servidor). */
+    public static boolean itensProntos() {
+        return Items.STONE.builtInRegistryHolder().areComponentsBound();
     }
 
     public int kitAtual() { return kit.index(); }
