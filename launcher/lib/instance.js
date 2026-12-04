@@ -41,6 +41,8 @@ function prepareInstance(root, versao = "1.8.9") {
   const dir = instanceDir(root, versao);
   if (versao !== "1.8.9") {
     fs.mkdirSync(dir, { recursive: true });
+    // As versões com mods (26.2 com Fabric) têm a pasta mods só delas.
+    fs.mkdirSync(path.join(dir, "mods"), { recursive: true });
     for (const name of SHARED_VANILLA) linkShared(path.join(root, name), path.join(dir, name));
     const servers = path.join(dir, "servers.dat");
     if (!fs.existsSync(servers) && fs.existsSync(path.join(root, "servers.dat"))) fs.copyFileSync(path.join(root, "servers.dat"), servers);

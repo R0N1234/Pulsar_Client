@@ -45,6 +45,15 @@
         ]
       },
       {
+        "from": "../mod-26/build/libs",
+        "to": "mods",
+        "filter": [
+          "pulsar-26.2-*.jar",
+          "!*-sources.jar",
+          "!*-dev.jar"
+        ]
+      },
+      {
         "from": "../mod/build/anterior",
         "to": "anterior",
         "filter": [

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pulsar",
+  "version": "${version}",
+  "name": "Pulsar Client",
+  "description": "Os mods do Pulsar Client (HUD, PvP, visuais) para o Minecraft 26.2.",
+  "authors": ["Pulsar Client"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/pulsar/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.pulsarclient.PulsarClient"]
+  },
+  "mixins": ["pulsar.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25"
+  },
+  "recommends": {
+    "fabric-api": "*"
+  }
+}

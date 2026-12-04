@@ -26,9 +26,16 @@ jobs:
           java-version: |
             8
             21
+            25
       - name: Compilar o mod 1.8.9
         working-directory: mod
         run: |
+          chmod +x gradlew
+          JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew build --no-daemon
+      - name: Compilar o mod 26.2 (Fabric)
+        working-directory: mod-26
+        run: |
+          ./preparar.sh
           chmod +x gradlew
           ./gradlew build --no-daemon
       - name: Versão anterior do mod (aba Versões do launcher)
@@ -44,6 +51,7 @@ jobs:
           path: |
             mod/build/libs
             mod/build/anterior
+            mod-26/build/libs
           key: pulsar-release-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           enableCrossOsArchive: true
 
@@ -57,6 +65,7 @@ jobs:
           path: |
             mod/build/libs
             mod/build/anterior
+            mod-26/build/libs
           key: pulsar-release-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           enableCrossOsArchive: true
           fail-on-cache-miss: true

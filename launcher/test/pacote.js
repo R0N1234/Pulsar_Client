@@ -33,4 +33,12 @@ if (jars.length !== 1) {
   process.exit(1);
 }
 console.log(`Versão anterior no instalador: ${jars[0]}`);
+// O mod da 26.2 (Fabric) vai em resources/mods, junto com o da 1.8.9.
+const mods = path.join(root, "dist", "win-unpacked", "resources", "mods");
+const jar26 = fs.existsSync(mods) ? fs.readdirSync(mods).filter((f) => /^pulsar-26\.2-.+\.jar$/.test(f)) : [];
+if (jar26.length !== 1) {
+  console.error(`resources/mods deveria ter 1 jar do Pulsar 26.2 e tem ${jar26.length}: ${jar26.join(", ")}`);
+  process.exit(1);
+}
+console.log(`Mod da 26.2 no instalador: ${jar26[0]}`);
 console.log("Todos os arquivos estão no instalador.");
