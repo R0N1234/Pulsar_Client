@@ -171,7 +171,9 @@ async function checkUpdates() {
       await autoUpdater.checkForUpdates();
     } catch (e2) {
       console.error("[updater]", e2);
-      send("update:status", { state: "error", text: "Não consegui procurar atualização agora. Tento de novo daqui a pouco." });
+      // O motivo vai junto (curto), para dar para saber o que houve pelo print do jogador.
+      const motivo = String((e2 && (e2.code || e2.message)) || "").split("\n")[0].slice(0, 80);
+      send("update:status", { state: "error", text: `Não consegui procurar atualização agora. Tento de novo daqui a pouco.${motivo ? ` (${motivo})` : ""}` });
     }
   }
 }
