@@ -7,6 +7,16 @@
 
   const NOVIDADES = [
     {
+      id: "1.1.0",
+      nome: "1.1.0",
+      titulo: "Versão 1.1.0",
+      itens: [
+        "Minecraft 26.2: a versão nova está na lista do launcher, com Fabric e os mods do Pulsar (painel, editor de HUD, Kit PvP, Sequências, W-Tap e Blockhit). O launcher baixa o Java e tudo que ela precisa sozinho.",
+        "Pacotes de textura da 1.8 são convertidos sozinhos para a 26.2, numa cópia, sem mexer no original.",
+        "Tela cheia: o jogo não fecha mais ao abrir em tela cheia. Agora ela é sem borda, na abertura e no F11, e o Alt+Tab fica instantâneo.",
+      ],
+    },
+    {
       id: "1.0.2",
       nome: "1.0.2",
       titulo: "Versão 1.0.2",
