@@ -215,13 +215,13 @@ const ehPulsar = () => !mcAtual() || mcAtual().tipo === "pulsar";
 function renderMc() {
   const v = mcAtual();
   if (!v) return;
-  $("vBig").classList.toggle("van", v.tipo !== "pulsar");
+  $("vBig").classList.toggle("van", v.tipo === "vanilla");
   $("vSelo").textContent = t(v.selo);
   $("vNum").textContent = v.id;
   $("vDesc").textContent = t(v.desc);
   const feat = $("vFeat");
   feat.textContent = "";
-  const chips = v.tipo === "pulsar" ? ["Animações 1.7", "Motor Pulsar", `+ ${MODS.filter((m) => m.pronto).length} mods`] : ["Minecraft puro", `Java ${v.java}`];
+  const chips = v.tipo === "pulsar" ? ["Animações 1.7", "Motor Pulsar", `+ ${MODS.filter((m) => m.pronto).length} mods`] : v.tipo === "pulsar-fabric" ? ["Fabric", "Mods do Pulsar", `Java ${v.java}`] : ["Minecraft puro", `Java ${v.java}`];
   for (const c of chips) feat.append(el("span", "chip", t(c)));
   const rows = $("vRows");
   rows.textContent = "";
@@ -249,7 +249,7 @@ async function escolherMc(id) {
     mcEscolhida = cfg.version;
     renderMc();
     const v = mcAtual();
-    setStatus(v.tipo === "pulsar" ? (prontaParaJogar() ? "Pronto para jogar" : "Entre com sua conta Microsoft para jogar") : `Minecraft ${v.id} puro: sem os mods do Pulsar.`);
+    setStatus(v.tipo !== "vanilla" ? (prontaParaJogar() ? "Pronto para jogar" : "Entre com sua conta Microsoft para jogar") : `Minecraft ${v.id} puro: sem os mods do Pulsar.`);
   } catch (err) {
     setStatus(cleanErr(err), true);
   }

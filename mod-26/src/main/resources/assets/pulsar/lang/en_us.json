@@ -1,0 +1,9 @@
+{
+  "key.category.pulsar.pulsar": "Pulsar Client",
+  "key.pulsar.painel": "Pulsar panel",
+  "key.pulsar.cronometro": "Stopwatch: start and stop",
+  "key.pulsar.orbita_livre": "Free Orbit (hold)",
+  "key.pulsar.propulsao": "Toggle Sprint: fixed or manual",
+  "key.pulsar.telescopio": "Telescope (zoom)",
+  "key.pulsar.travar_item": "Inventory: lock slot"
+}

@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.pulsarclient.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "BossHealthOverlayAccessor",
+    "BossHealthOverlayMixin",
+    "CameraMixin",
+    "ChatComponentMixin",
+    "ClockMixin",
+    "ContainerScreenMixin",
+    "DebugRendererMixin",
+    "EntityMixin",
+    "GameRendererMixin",
+    "HudMixin",
+    "KeyboardHandlerMixin",
+    "LevelExtractorMixin",
+    "LevelMixin",
+    "LightmapMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin",
+    "OptionsMixin",
+    "OverlayTextureAccessor",
+    "ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
