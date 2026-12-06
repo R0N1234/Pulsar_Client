@@ -32,6 +32,8 @@ import java.util.List;
  *   (a armadura e as camadas da skin copiam a mesma pose, então tudo se mexe junto).
  * - GuiNewChat.setChatLine: o chat guarda todas as mensagens desde que você entrou no servidor
  *   (o jogo apagava tudo depois de 100 linhas), então dá para subir até a primeira.
+ * - Minecraft.toggleFullscreen: tela cheia sem borda ({@link TelaCheia}), que não troca o modo de vídeo do monitor
+ *   (a troca falha em alguns drivers e derruba o contexto do OpenGL, fechando o jogo).
  *
  * Os nomes no jogo publicado são os nomes SRG (func_..., field_...); os outros são do ambiente de desenvolvimento.
  */
@@ -50,6 +52,7 @@ public class GanchosTransformer implements IClassTransformer {
             if (transformedName.equals("net.minecraft.client.renderer.entity.layers.LayerArmorBase")) return patch(bytes, transformedName, 4);
             if (transformedName.equals("net.minecraft.client.model.ModelBiped")) return patch(bytes, transformedName, 5);
             if (transformedName.equals("net.minecraft.client.gui.GuiNewChat")) return patch(bytes, transformedName, 6);
+            if (transformedName.equals("net.minecraft.client.Minecraft")) return patch(bytes, transformedName, 7);
         } catch (Throwable t) {
             System.err.println("[Pulsar] Não deu para instalar os ganchos em " + transformedName + ": " + t);
         }
@@ -67,7 +70,8 @@ public class GanchosTransformer implements IClassTransformer {
         else if (which == 3) ok = encantoItem(node);
         else if (which == 4) ok = encantoArmadura(node);
         else if (which == 5) ok = poseEmote(node);
-        else ok = chatInteiro(node);
+        else if (which == 6) ok = chatInteiro(node);
+        else ok = telaCheia(node, frames);
         if (!ok) return bytes;
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         node.accept(writer);
@@ -355,6 +359,30 @@ public class GanchosTransformer implements IClassTransformer {
         }
         Ganchos.ganchoChat = true;
         System.out.println("[Pulsar] Chat: guarda até " + Ganchos.LINHAS_CHAT + " linhas (" + trocas + " limites trocados em " + m.name + ")");
+        return true;
+    }
+
+    // ---------- tela cheia sem borda ----------
+
+    /** Minecraft.toggleFullscreen: "if (TelaCheia.alternar(this)) return;" logo no começo. */
+    private static boolean telaCheia(ClassNode node, boolean frames) {
+        MethodNode m = method(node, "()V", "toggleFullscreen", "func_71352_k");
+        if (m == null) {
+            System.err.println("[Pulsar] Tela cheia: toggleFullscreen não achado:" + listMethods(node));
+            return false;
+        }
+        InsnList list = new InsnList();
+        LabelNode segue = new LabelNode();
+        list.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "dev/pulsarclient/core/TelaCheia", "alternar",
+                "(Lnet/minecraft/client/Minecraft;)Z", false));
+        list.add(new JumpInsnNode(Opcodes.IFEQ, segue));
+        list.add(new InsnNode(Opcodes.RETURN));
+        list.add(segue);
+        if (frames) list.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+        m.instructions.insert(list);
+        Ganchos.ganchoTelaCheia = true;
+        System.out.println("[Pulsar] Tela cheia: sem borda instalada (" + m.name + ")");
         return true;
     }
 
