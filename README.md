@@ -125,7 +125,6 @@ Com o mod **Gravação** ligado, **F9** começa e para a gravação (aparece **R
 |---|---|---|
 | `launcher/` | O programa que abre no PC: login, mods, ajustes e o botão JOGAR | Electron (Node.js) |
 | `mod/` | O que roda dentro do Minecraft: HUD, mods, painel e o Motor Pulsar | Forge 1.8.9 (Java 8) |
-| `wtap/` | W-Tap e Blockhit como um mod Forge separado | Forge 1.8.9 (Java 8) |
 | `tools/` | Geradores da arte (universo, planetas, ícones e logo) | Python + Pillow |
 
 Compilar o mod: `cd mod && ./gradlew build` (precisa do Java 21 para o Gradle e do Java 8 para o jogo).

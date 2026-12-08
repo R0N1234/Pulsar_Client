@@ -151,19 +151,31 @@ const presenca = {
 };
 
 // Atualização automática: as versões saem nos Releases do repositório Pulsar_Client, que é público.
-// Quem colou uma chave de leitura em Ajustes (da época em que o repositório era privado) continua usando ela.
+// A chave de leitura de Ajustes (da época em que o repositório era privado) não é mais usada: chave vencida
+// fazia a procura falhar sempre. Primeiro vai pelo feed do GitHub; se ele falhar, lê o latest.yml direto
+// do último release, sem API (sem limite de pedidos).
 const UPDATE_REPO = { provider: "github", owner: "R0N1234", repo: "Pulsar_Client" };
+const UPDATE_DIRETO = { provider: "generic", url: "https://github.com/R0N1234/Pulsar_Client/releases/latest/download" };
 let updatesWired = false;
 let updateTimer = null;
 
-function checkUpdates() {
+async function checkUpdates() {
   if (!app.isPackaged) return;
-  const token = decrypt(config.get().updateTokenEnc);
-  autoUpdater.setFeedURL(token ? { ...UPDATE_REPO, private: true, token } : UPDATE_REPO);
-  autoUpdater.checkForUpdates().catch((e) => {
-    console.error("[updater]", e);
-    send("update:status", { state: "error", text: "Não consegui procurar atualização agora. Tento de novo daqui a pouco." });
-  });
+  try {
+    autoUpdater.setFeedURL(UPDATE_REPO);
+    await autoUpdater.checkForUpdates();
+  } catch (e) {
+    console.error("[updater] feed do GitHub", e);
+    try {
+      autoUpdater.setFeedURL(UPDATE_DIRETO);
+      await autoUpdater.checkForUpdates();
+    } catch (e2) {
+      console.error("[updater]", e2);
+      // O motivo vai junto (curto), para dar para saber o que houve pelo print do jogador.
+      const motivo = String((e2 && (e2.code || e2.message)) || "").split("\n")[0].slice(0, 80);
+      send("update:status", { state: "error", text: `Não consegui procurar atualização agora. Tento de novo daqui a pouco.${motivo ? ` (${motivo})` : ""}` });
+    }
+  }
 }
 
 // Texto das novidades da versão (o GitHub manda em HTML).
