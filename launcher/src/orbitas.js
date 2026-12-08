@@ -7,11 +7,19 @@
 
   const NOVIDADES = [
     {
+      id: "1.1.1",
+      nome: "1.1.1",
+      titulo: "Versão 1.1.1",
+      itens: [
+        "Atualização automática: o launcher não depende mais da chave antiga de Ajustes, e quando não consegue procurar atualização o aviso mostra o motivo.",
+      ],
+    },
+    {
       id: "1.1.0",
       nome: "1.1.0",
       titulo: "Versão 1.1.0",
       itens: [
-        "Minecraft 26.2: a versão nova está na lista do launcher, com Fabric e os mods do Pulsar (painel, editor de HUD, Kit PvP, Sequências, W-Tap e Blockhit). O launcher baixa o Java e tudo que ela precisa sozinho.",
+        "Minecraft 26.2: a versão nova está na lista do launcher, com Fabric e os mods do Pulsar (painel, editor de HUD, Kit PvP e Sequências). O launcher baixa o Java e tudo que ela precisa sozinho.",
         "Pacotes de textura da 1.8 são convertidos sozinhos para a 26.2, numa cópia, sem mexer no original.",
         "Tela cheia: o jogo não fecha mais ao abrir em tela cheia. Agora ela é sem borda, na abertura e no F11, e o Alt+Tab fica instantâneo.",
       ],
@@ -117,7 +125,7 @@
       nome: "0.8.3",
       titulo: "Versão 0.8.3",
       itens: [
-        "Textos compridos do painel agora quebram em duas linhas e passam sozinhos com o mouse em cima. A Barra Pulsar lê a música do Spotify pelos controles de mídia do Windows, sem login. Novo botão Sugestões no menu do jogo. O W-Tap e Blockhit saiu do client e virou um mod separado.",
+        "Textos compridos do painel agora quebram em duas linhas e passam sozinhos com o mouse em cima. A Barra Pulsar lê a música do Spotify pelos controles de mídia do Windows, sem login. Novo botão Sugestões no menu do jogo.",
       ],
     },
     {

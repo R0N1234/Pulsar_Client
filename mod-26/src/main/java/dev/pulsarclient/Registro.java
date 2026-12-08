@@ -27,7 +27,6 @@ import dev.pulsarclient.mods.SimpleHudMods;
 import dev.pulsarclient.mods.TeclasPulse;
 import dev.pulsarclient.mods.Telescopio;
 import dev.pulsarclient.mods.VisuaisSimples;
-import dev.pulsarclient.mods.WTap;
 
 import java.util.function.Consumer;
 
@@ -50,8 +49,6 @@ final class Registro {
         add.accept(new PacoteAtivo());
         add.accept(new Cronometro());
         add.accept(new Propulsao());
-        // Depois da Propulsão: no começo do tick o W-Tap solta o correr que a Propulsão segurou no fim do tick anterior.
-        add.accept(new WTap());
         add.accept(new Blindagem());
         add.accept(new Efeitos());
         add.accept(new CombatHud.Combo());
