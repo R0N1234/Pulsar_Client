@@ -16,6 +16,7 @@ import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TryCatchBlockNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
 import java.util.ArrayList;
@@ -53,6 +54,7 @@ public class GanchosTransformer implements IClassTransformer {
             if (transformedName.equals("net.minecraft.client.model.ModelBiped")) return patch(bytes, transformedName, 5);
             if (transformedName.equals("net.minecraft.client.gui.GuiNewChat")) return patch(bytes, transformedName, 6);
             if (transformedName.equals("net.minecraft.client.Minecraft")) return patch(bytes, transformedName, 7);
+            if (transformedName.equals("net.minecraft.client.renderer.RegionRenderCache")) return patch(bytes, transformedName, 8);
         } catch (Throwable t) {
             System.err.println("[Pulsar] Não deu para instalar os ganchos em " + transformedName + ": " + t);
         }
@@ -71,7 +73,8 @@ public class GanchosTransformer implements IClassTransformer {
         else if (which == 4) ok = encantoArmadura(node);
         else if (which == 5) ok = poseEmote(node);
         else if (which == 6) ok = chatInteiro(node);
-        else ok = telaCheia(node, frames);
+        else if (which == 7) ok = telaCheia(node, frames);
+        else ok = blocoForaDoCache(node, frames);
         if (!ok) return bytes;
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         node.accept(writer);
@@ -387,6 +390,40 @@ public class GanchosTransformer implements IClassTransformer {
     }
 
     // ---------- utilidades ----------
+
+    // ---------- bloco fora do cache dos chunks ----------
+
+    /**
+     * RegionRenderCache.getBlockState não confere se a posição está dentro do cache. Com as Texturas Conectadas do
+     * OptiFine, um vidro (painel) perto de uma escada pergunta pela vizinha da vizinha, que pode cair fora do cache,
+     * e o jogo fechava com ArrayIndexOutOfBoundsException ("Tesselating block model"). O método inteiro fica num
+     * try/catch: se o índice sair do cache, a resposta é ar e o chunk é desenhado normalmente.
+     */
+    private static boolean blocoForaDoCache(ClassNode node, boolean frames) {
+        MethodNode m = method(node, "(Lnet/minecraft/util/BlockPos;)Lnet/minecraft/block/state/IBlockState;",
+                "getBlockState", "func_180495_p");
+        if (m == null) {
+            System.err.println("[Pulsar] Cache dos chunks: getBlockState não achado:" + listMethods(node));
+            return false;
+        }
+        LabelNode inicio = new LabelNode();
+        LabelNode fim = new LabelNode();
+        LabelNode tratar = new LabelNode();
+        m.instructions.insert(inicio);
+        m.instructions.add(fim);
+        InsnList h = new InsnList();
+        h.add(tratar);
+        if (frames) h.add(new FrameNode(Opcodes.F_FULL, 2, new Object[]{node.name, "net/minecraft/util/BlockPos"},
+                1, new Object[]{"java/lang/ArrayIndexOutOfBoundsException"}));
+        h.add(new InsnNode(Opcodes.POP));
+        h.add(new MethodInsnNode(Opcodes.INVOKESTATIC, G, "blocoForaDoCache", "()Lnet/minecraft/block/state/IBlockState;", false));
+        h.add(new InsnNode(Opcodes.ARETURN));
+        m.instructions.add(h);
+        m.tryCatchBlocks.add(new TryCatchBlockNode(inicio, fim, tratar, "java/lang/ArrayIndexOutOfBoundsException"));
+        Ganchos.ganchoCacheChunks = true;
+        System.out.println("[Pulsar] Cache dos chunks: bloco fora do cache vira ar (" + m.name + ")");
+        return true;
+    }
 
     private static MethodNode method(ClassNode node, String desc, String... names) {
         for (MethodNode m : node.methods) {
