@@ -1,0 +1,24 @@
+prints do instalador: código 0
+instalação: código 0 em 9 s; launcher em C:\Users\runneradmin\AppData\Local\Programs\Pulsar Client\Pulsar Client.exe existe: True
+atualizador junto do launcher: True
+launcher: código 0
+[prints] visual: normal
+[prints] versões: {"atual":{"versao":"1.1.2"},"anterior":{"versao":"1.1.1"},"escolhida":"atual"}
+[prints] escolhida: anterior
+[prints] depois de voltar: atual
+[prints] gravação: gravou Pulsar 2026-12-23 00-36-04.mp4 15967 bytes
+[prints] visual depois: lite
+atualização: código 0 em 11 s; launcher existe: True
+00:35:24  Início: --prints D:\a\_temp\prints-windows
+00:35:24  Início: --auto --sem-abrir
+00:35:24  Janela: escala 1.00 (tela 1024x720, DPI 1.00)
+00:35:24  Pasta: C:\Users\runneradmin\AppData\Local\Programs\Pulsar Client
+00:35:25  Rodando C:\Users\runneradmin\AppData\Local\Temp\PulsarClient-Setup-1.1.2.exe /S
+00:35:33  Instalador terminou com o código 0 em 7 s
+00:35:33  Fim, código 0
+00:36:10  Início: --atualizar D:\a\Pulsar_Client\Pulsar_Client\launcher\dist\Pulsar Client Setup 1.1.2.exe --versao teste --app C:\Users\runneradmin\AppData\Local\Programs\Pulsar Client\Pulsar Client.exe --auto --sem-abrir
+00:36:10  Janela: escala 1.00 (tela 1024x720, DPI 1.00)
+00:36:10  Pasta: C:\Users\runneradmin\AppData\Local\Programs\Pulsar Client
+00:36:12  Rodando D:\a\Pulsar_Client\Pulsar_Client\launcher\dist\Pulsar Client Setup 1.1.2.exe --updated /S
+00:36:21  Instalador terminou com o código 0 em 8 s
+00:36:21  Fim, código 0
