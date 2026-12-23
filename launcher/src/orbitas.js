@@ -7,6 +7,14 @@
 
   const NOVIDADES = [
     {
+      id: "1.1.2",
+      nome: "1.1.2",
+      titulo: "Versão 1.1.2",
+      itens: [
+        "Correção: o jogo não fecha mais com \"Tesselating block model\" perto de vidros e escadas quando as Texturas Conectadas do OptiFine estão ligadas.",
+      ],
+    },
+    {
       id: "1.1.1",
       nome: "1.1.1",
       titulo: "Versão 1.1.1",

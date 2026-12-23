@@ -61,6 +61,7 @@ public final class Ganchos {
     public static volatile boolean ganchoEmote;
     public static volatile boolean ganchoChat;
     public static volatile boolean ganchoTelaCheia;
+    public static volatile boolean ganchoCacheChunks;
     /** Quantas linhas o chat guarda (o jogo guardava 100): o bastante para uma sessão inteira num servidor. */
     public static final int LINHAS_CHAT = 20000;
     // Quantas vezes a cor do brilho foi trocada (teste automático).
@@ -235,5 +236,10 @@ public final class Ganchos {
             emote = null;
             System.err.println("[Pulsar] Emotes desligados por erro: " + t);
         }
+    }
+
+    /** Resposta de RegionRenderCache.getBlockState quando a posição cai fora do cache (veja GanchosTransformer). */
+    public static net.minecraft.block.state.IBlockState blocoForaDoCache() {
+        return net.minecraft.init.Blocks.air.getDefaultState();
     }
 }
